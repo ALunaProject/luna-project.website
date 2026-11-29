@@ -6,7 +6,7 @@ export const DEFAULT_AVATAR = defaultAvatar.src
 export const DEFAULT_BANNER = defaultBanner.src
 
 export const API_BASE_URL =
-	process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080"
+	process.env.NEXT_PUBLIC_API_URL || "https://luna-api-ekfqbfgacxfxdzgd.chilecentral-01.azurewebsites.net"
 
 export const STORAGE_KEYS = {
 	TOKEN: "@Luna:token",
