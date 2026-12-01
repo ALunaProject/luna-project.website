@@ -6,6 +6,8 @@
   width: 100%;
   max-width: 1000px;
 
+
+
   h5 {
     @include poppins-regular-lg;
   }
@@ -25,9 +27,11 @@
   flex-direction: column;
   gap: 12px;
   align-items: flex-end;
+  margin-bottom: 60px;
 
   @include respond(tablet) {
     padding: 0 30px;
+    margin-bottom: 30px;
   }
 
   label{

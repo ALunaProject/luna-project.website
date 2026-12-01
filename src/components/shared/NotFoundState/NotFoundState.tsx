@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image"
 import Sidebar from "@/components/layout/Sidebar/Sidebar"
 import s from "./styles.module.scss"
+import BackButton from "@/components/shared/BackButton/BackButton";
 
 interface NotFoundStateProps {
 	message: string
@@ -16,6 +17,7 @@ export default function NotFoundState({
 	return (
 		<main className={s.container}>
 			<Sidebar />
+			<BackButton/>
 			<section className={s.content}>
 				<h3 className={s.message}>{message}</h3>
 				<Image

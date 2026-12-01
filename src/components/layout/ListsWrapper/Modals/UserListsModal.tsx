@@ -25,6 +25,7 @@ interface UserListsModalProps {
 	onListsChange?: () => void
 	canCreate?: boolean
 	onAddToList?: (list: ListsDTO) => void | Promise<void>
+	onRemoveFromList?: (list: ListsDTO) => void | Promise<void>
 	isGameInList?: (list: ListsDTO) => boolean
 	favorites?: FavoritesOption
 }
@@ -37,6 +38,7 @@ export default function UserListsModal({
 										   onListsChange,
 										   canCreate = true,
 										   onAddToList,
+										   onRemoveFromList,
 										   isGameInList,
 										   favorites
 									   }: UserListsModalProps) {
@@ -45,6 +47,7 @@ export default function UserListsModal({
 	const wasOpen = useRef(false)
 	const [createOpen, setCreateOpen] = useState(false)
 	const [addingId, setAddingId] = useState<string | null>(null)
+	const [removingId, setRemovingId] = useState<string | null>(null)
 
 	const [mounted, setMounted] = useState(false)
 	useEffect(() => setMounted(true), [])
@@ -66,6 +69,16 @@ export default function UserListsModal({
 		}
 	}
 
+	async function handleRemove(list: ListsDTO) {
+		if (!onRemoveFromList) return
+		setRemovingId(list.id)
+		try {
+			await onRemoveFromList(list)
+		} finally {
+			setRemovingId(null)
+		}
+	}
+
 	async function handleAddFavorite() {
 		if (!favorites) return
 		setAddingId("favorites")
@@ -77,7 +90,7 @@ export default function UserListsModal({
 	}
 
 	const favoritesFull = favorites ? favorites.count >= favorites.max : false
-	const hasItems = lists.length > 0 || !!favorites
+	const busy = addingId !== null || removingId !== null
 
 	return createPortal(
 		<dialog
@@ -143,7 +156,7 @@ export default function UserListsModal({
 							disabled={
 								favorites.isGameIn ||
 								favoritesFull ||
-								addingId !== null
+								busy
 							}
 							onClick={handleAddFavorite}
 						/>
@@ -155,6 +168,7 @@ export default function UserListsModal({
 						{lists.map(list => {
 							const alreadyIn = isGameInList?.(list) ?? false
 							const adding = addingId === list.id
+							const removing = removingId === list.id
 
 							return (
 								<li key={list.id} className={s.userListItem}>
@@ -168,31 +182,44 @@ export default function UserListsModal({
 										</span>
 									</div>
 
-									{onAddToList && (
-										<Button
-											className={s.userListAddBtn}
-											type="button"
-											aria-label={`Adicionar jogo à lista ${list.name}`}
-											label={
-												alreadyIn
-													? "Adicionado"
-													: adding
-														? "Adicionando..."
-														: "Adicionar"
-											}
-											icon={
-												alreadyIn || adding
-													? undefined
-													: "AddIcon"
-											}
-											disabled={
-												alreadyIn ||
-												adding ||
-												addingId !== null
-											}
-											onClick={() => handleAdd(list)}
-										/>
-									)}
+									<div className={s.userListActions}>
+										{onAddToList && (
+											<Button
+												className={s.userListAddBtn}
+												type="button"
+												aria-label={`Adicionar jogo à lista ${list.name}`}
+												label={
+													alreadyIn
+														? "Adicionado"
+														: adding
+															? "Adicionando..."
+															: "Adicionar"
+												}
+												icon={
+													alreadyIn || adding
+														? undefined
+														: "AddIcon"
+												}
+												disabled={alreadyIn || busy}
+												onClick={() => handleAdd(list)}
+											/>
+										)}
+
+										{onRemoveFromList && alreadyIn && (
+											<Button
+												className={s.userListRemoveBtn}
+												type="button"
+												aria-label={`Remover jogo da lista ${list.name}`}
+												label={
+													removing
+														? "Removendo..."
+														: "Remover"
+												}
+												disabled={busy}
+												onClick={() => handleRemove(list)}
+											/>
+										)}
+									</div>
 								</li>
 							)
 						})}

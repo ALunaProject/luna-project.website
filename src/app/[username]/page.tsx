@@ -20,6 +20,7 @@ import {
 import { TargetMenu } from "@/components/shared/TargetMenu/TargetMenu";
 import { Metadata } from "next";
 import { constructMetadata } from "@/utils/metadata";
+import BackButton from "@/components/shared/BackButton/BackButton";
 
 export async function generateMetadata({
 										   params,
@@ -66,6 +67,7 @@ export default async function UserPage({params}: UserPageProps) {
 		<ProfileEditProvider profileUser={user}>
 			<main className={s.container}>
 				<Sidebar/>
+				<BackButton/>
 				<section className={s.content}>
 					<ProfileBanner
 						bannerUrl={user.bannerUrl || DEFAULT_BANNER}

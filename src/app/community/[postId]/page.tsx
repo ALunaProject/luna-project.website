@@ -9,6 +9,7 @@ import Banner from "@/components/ui/Banner/Banner"
 import {DEFAULT_BANNER} from "@/utils/contants"
 import { Metadata } from "next";
 import { constructMetadata } from "@/utils/metadata";
+import BackButton from "@/components/shared/BackButton/BackButton";
 
 export async function generateMetadata({
                                            params,
@@ -37,6 +38,7 @@ export default async function PostPage({params}: PostPageResponse) {
     return (
         <main className={s.container}>
             <Sidebar/>
+            <BackButton/>
             <div className={s.content}>
                 <Banner src={DEFAULT_BANNER} height={420}/>
                 <PostCard post={post}/>

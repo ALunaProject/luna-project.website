@@ -14,10 +14,11 @@ export default async function Comments(comment: CommentDTO) {
 
 	return (
 		<div className={s.commentsContainer}>
-			<div className={s.commentsContent}><UserProfile
-				username={user.username}
-				userPP={user.profilePicUrl || DEFAULT_AVATAR}
-			/>
+			<div className={s.commentsContent}>
+				<UserProfile
+					username={user.username}
+					userPP={user.profilePicUrl || DEFAULT_AVATAR}
+				/>
 				<p>{comment.content}</p>
 			</div>
 			<TargetMenu
