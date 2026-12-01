@@ -69,10 +69,11 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: $blue-violet-100;
+  color: $gs-white-smoke;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  @include scale-hover-ani(1.02);
 
   &:hover:not(:disabled) {
     background: $blue-violet;
@@ -86,13 +87,20 @@
 }
 
 .danger {
-  color: $bloody-red;
+  color: $bloody-red-200;
+
+  &:hover:not(:disabled) {
+    background: $bloody-red-700;
+  }
 }
 
 .error {
   margin: 0.25rem 0.75rem 0.5rem;
   color: $bloody-red;
   font-size: 0.875rem;
+  @include respond(tablet) {
+    background: $bloody-red-700;
+  }
 }
 
 .dialog {
@@ -102,7 +110,7 @@
   height: fit-content;
   width: min(28rem, calc(100% - 2rem));
   padding: 0;
-  border: 1px solid $blue-violet;
+  border: 2px solid $blue-violet;
   border-radius: 10px;
   background: $blue-violet-desat-600;
   color: $blue-violet-100;
@@ -151,7 +159,7 @@
 
   textarea {
     padding: 0.5rem 0.75rem;
-    border: 1px solid $blue-violet;
+    border: 2px solid $blue-violet;
     border-radius: 6px;
     background: transparent;
     color: $blue-violet-100;
@@ -190,13 +198,11 @@
 }
 
 .primary {
-  border: 1px solid $blue-violet;
   background: $blue-violet;
-  color: #12131a;
+  color: $gs-white-smoke;
 }
 
 .secondary {
-  border: 1px solid $blue-violet;
   background: none;
   color: $blue-violet-100;
 }
