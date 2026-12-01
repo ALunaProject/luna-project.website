@@ -18,6 +18,29 @@ import {
 	ProfileListsSkeleton,
 } from "@/components/ui/skeleton/Skeletons"
 import { TargetMenu } from "@/components/shared/TargetMenu/TargetMenu";
+import { Metadata } from "next";
+import { constructMetadata } from "@/utils/metadata";
+
+export async function generateMetadata({
+										   params,
+									   }: UserPageProps): Promise<Metadata> {
+	const { username: rawUsername } = await params
+
+	let username: string
+
+	try {
+		username = decodeURIComponent(rawUsername)
+	} catch {
+		return constructMetadata({
+			title: "Perfil não encontrado",
+		})
+	}
+
+	return constructMetadata({
+		title: `${username}`,
+		description: `Confira o perfil de ${username}, seus jogos favoritos, listas e publicações.`,
+	})
+}
 
 async function UserFavorites({userId}: {userId: string}) {
 	const favorites = await getUserFavorites(userId)
