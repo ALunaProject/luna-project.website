@@ -37,3 +37,18 @@ export async function createNewComment(
 		return null
 	}
 }
+
+export async function deleteComment(
+	id: string,
+	token?: string,
+): Promise<boolean> {
+	try {
+		await api.delete(`/api/comments/${id}`, {
+			headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+		})
+		return true
+	} catch (error) {
+		console.error("Falha ao deletar comentário:", error)
+		return false
+	}
+}

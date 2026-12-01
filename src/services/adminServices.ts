@@ -1,14 +1,8 @@
 import { api } from "@/utils/api";
 import type { AdminComment, AdminPost, AdminReport } from "@/types/adminDTO";
+import { canDeleteTarget, deleteTarget } from "@/services/targetServices";
 
-const TARGET_ENDPOINTS: Record<string, string> = {
-	POST: "/api/post",
-	COMMENT: "/api/comments",
-	USER: "/api/users",
-};
-
-export const canDeleteTarget = (targetType: string) =>
-	targetType.toUpperCase() in TARGET_ENDPOINTS;
+export { canDeleteTarget };
 
 export const adminServices = {
 	getUsers: () => api.get<UserDTO[]>("/api/users").then((r) => r.data),
@@ -26,12 +20,7 @@ export const adminServices = {
 	deleteComment: (id: string) =>
 		api.delete<string>(`/api/comments/${id}`).then((r) => r.data),
 
-	deleteTarget: async (targetType: string, targetId: string) => {
-		const endpoint = TARGET_ENDPOINTS[targetType.toUpperCase()];
-		if (!endpoint) throw new Error(`Tipo de alvo não suportado: ${targetType}`);
-		const r = await api.delete<string>(`${endpoint}/${targetId}`);
-		return r.data;
-	},
+	deleteTarget,
 
 	// GET e DELETE em /api/reports exigem ROLE ADMIN no backend
 	getReports: () => api.get<AdminReport[]>("/api/reports").then((r) => r.data),
