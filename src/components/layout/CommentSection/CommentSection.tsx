@@ -5,6 +5,7 @@ import { getAllTargetComments } from "@/services/commentsServices"
 import { CommentForm } from "@/components/layout/CommentSection/CommentForm"
 import { CommentSectionProps } from "@/types/commentsDTO"
 import { CommentsSkeleton } from "@/components/ui/skeleton/Skeletons"
+import { TargetMenu } from "@/components/shared/TargetMenu/TargetMenu";
 
 // só a lista busca dados: o título e o formulário aparecem na hora
 async function CommentList({ type, targetId }: CommentSectionProps) {

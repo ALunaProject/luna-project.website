@@ -17,14 +17,15 @@ import {
 	FavGamesSkeleton,
 	ProfileListsSkeleton,
 } from "@/components/ui/skeleton/Skeletons"
+import { TargetMenu } from "@/components/shared/TargetMenu/TargetMenu";
 
-async function UserFavorites({ userId }: { userId: string }) {
+async function UserFavorites({userId}: {userId: string}) {
 	const favorites = await getUserFavorites(userId)
-	return <UserFavActions favorites={favorites} />
+	return <UserFavActions favorites={favorites}/>
 }
 
-export default async function UserPage({ params }: UserPageProps) {
-	const { username: rawUsername } = await params
+export default async function UserPage({params}: UserPageProps) {
+	const {username: rawUsername} = await params
 	// o Next entrega o param codificado ("Eric%20Moreira"); sem decodificar o usuário não é achado e cai no 404
 	let username: string
 	try {
@@ -41,11 +42,14 @@ export default async function UserPage({ params }: UserPageProps) {
 	return (
 		<ProfileEditProvider profileUser={user}>
 			<main className={s.container}>
-				<Sidebar />
+				<Sidebar/>
 				<section className={s.content}>
 					<ProfileBanner
 						bannerUrl={user.bannerUrl || DEFAULT_BANNER}
 					/>
+					<div className={s.separator}>
+						<TargetMenu targetType="USER" targetId={user.id} ownerId={user.id}/>
+					</div>
 					<div className={s.userInfo}>
 						<aside className={s.userInfoWrapper}>
 							<div className={s.userProps}>
@@ -75,11 +79,11 @@ export default async function UserPage({ params }: UserPageProps) {
 									maxLength={255}
 									placeholder="sem descrição, ainda"
 								/>
-								<EditingButton />
+								<EditingButton/>
 							</div>
 							<section className={s.userLists}>
 								<h4>Lists</h4>
-								<Suspense fallback={<ProfileListsSkeleton />}>
+								<Suspense fallback={<ProfileListsSkeleton/>}>
 									<ListsWrapper
 										userId={user.id}
 										username={user.username}
@@ -92,13 +96,14 @@ export default async function UserPage({ params }: UserPageProps) {
 								Favoritos de <span>{user.username}</span>
 							</h5>
 							<div className={s.favGamesWrapper}>
-								<Suspense fallback={<FavGamesSkeleton />}>
-									<UserFavorites userId={user.id} />
+								<Suspense fallback={<FavGamesSkeleton/>}>
+									<UserFavorites userId={user.id}/>
 								</Suspense>
 							</div>
 						</aside>
 					</div>
-					<CommentSection targetId={user.id} type="profile" />
+
+					<CommentSection targetId={user.id} type="profile"/>
 				</section>
 			</main>
 		</ProfileEditProvider>
