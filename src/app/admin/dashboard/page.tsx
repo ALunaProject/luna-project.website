@@ -401,7 +401,7 @@ export default function AdminDashboardPage() {
 												<button
 													type="button"
 													className={s.danger}
-													onClick={() => console.log("Ainda não zé, precisa trata no back pra n quebrar tudo")}
+													onClick={() => deleteUser(u)}
 												>
 													Excluir usuário
 												</button>
