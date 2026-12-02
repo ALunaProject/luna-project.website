@@ -1,0 +1,31 @@
+@use "../../../styles/utils/index" as *;
+
+.backButton {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+    @include respond(tablet){
+      top: 25px;
+      right: 25px;
+    }
+
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: $gs-white-smoke;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gs-white-smoke;
+    outline-offset: 2px;
+  }
+}

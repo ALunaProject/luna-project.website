@@ -5,6 +5,7 @@ import { NewsDetailPageProps } from "@/types/newsDTO"
 import { Metadata } from "next"
 import Sidebar from "@/components/layout/Sidebar/Sidebar"
 import CommentSection from "@/components/layout/CommentSection/CommentSection"
+import BackButton from "@/components/shared/BackButton/BackButton";
 
 export async function generateMetadata({
 	params,
@@ -49,6 +50,7 @@ export default async function NewsDetailPage({
 	return (
 		<main className={s.container}>
 			<Sidebar />
+			<BackButton/>
 			<section className={s.content}>
 				<div className={s.banner}>
 					<img

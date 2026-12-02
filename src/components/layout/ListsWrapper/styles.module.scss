@@ -242,3 +242,20 @@
     white-space: nowrap;
   }
 }
+
+.userListActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.userListRemoveBtn {
+  background-color: $bloody-red-500;
+  padding: 6px 12px;
+  border-radius: 4px ;
+
+  &:hover:not(:disabled) {
+    background-color: $bloody-red-700;
+  }
+}

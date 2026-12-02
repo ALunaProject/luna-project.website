@@ -82,6 +82,7 @@
   flex: 1 0 0;
   align-self: stretch;
   width: 100%;
+  margin-top: -32px;
   @include respond(tablet) {
     align-items: center;
   }
@@ -120,5 +121,18 @@
 
   div a span {
     @include poppins-regular-xl;
+  }
+}
+
+.separator {
+  position: relative;
+  top: 0;
+  right: -40%;
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  @include respond(tablet) {
+    right: 0;
+    top: 16%;
   }
 }

@@ -5,7 +5,7 @@ import s from "@/components/shared/GamesCard/styles.module.scss"
 import { CardActionsSkeleton } from "@/components/ui/skeleton/Skeletons"
 import { useAuth } from "@/hooks/useAuth"
 import { useUserCollections } from "@/hooks/useUserCollections"
-import { addGameToList } from "@/services/userListsServices"
+import { addGameToList, removeGameOnList } from "@/services/userListsServices"
 import { addFavoriteGame } from "@/services/userServices"
 import type { GameData } from "@/types/gamesDTO"
 import type { ListsDTO } from "@/types/UserLIstsDTO"
@@ -31,6 +31,19 @@ export default function GameCardActions({ req }: GameCardActionsProps) {
 			alert(`Jogo adicionado na lista "${list.name}"`)
 			refresh()
 		}
+	}
+
+	async function handleRemoveFromList(list: ListsDTO) {
+		const token = localStorage.getItem(STORAGE_KEYS.TOKEN)
+		if (!token) return console.error("No token")
+
+		// o service já exibe o alert de sucesso
+		const updatedList = await removeGameOnList(
+			list.id,
+			String(req.appid),
+			token,
+		)
+		if (updatedList) refresh()
 	}
 
 	function isGameInList(list: ListsDTO) {
@@ -71,6 +84,7 @@ export default function GameCardActions({ req }: GameCardActionsProps) {
 				loading={loading}
 				onListsChange={refresh}
 				onAddToList={handleCustomList}
+				onRemoveFromList={handleRemoveFromList}
 				isGameInList={isGameInList}
 				favorites={{
 					count: favoritesGames.length,

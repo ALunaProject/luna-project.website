@@ -70,7 +70,6 @@ export function CommentForm(props: CommentSectionProps) {
 				name="content"
 				value={content}
 				maxLength={1000}
-				autoFocus
 				onChange={e => setContent(e.target.value)}
 				disabled={isLoading || !user}
 			/>
