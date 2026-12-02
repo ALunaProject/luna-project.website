@@ -1,0 +1,208 @@
+@use "../../../styles/utils/index" as *;
+
+// saída do modal: o mixin do projeto só tem a entrada (modal-scale-up),
+// então estas são as versões "ao contrário". Se preferir, mova para o arquivo de mixins.
+@keyframes modal-scale-down {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes modal-backdrop-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: $blue-violet-desat-200;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: $blue-violet-100;
+    background: $blue-violet-desat-600;
+  }
+
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 20;
+  min-width: 11rem;
+  padding: 0.25rem;
+  border: 1px solid $blue-violet;
+  border-radius: 8px;
+  background: $blue-violet-desat-600;
+  color: $blue-violet-100;
+
+  // o menu monta já visível ({open && ...}), então o mixin de entrada serve direto.
+  // A origem no canto superior direito faz ele crescer a partir do botão "..."
+  transform-origin: top right;
+  @include modal-enter;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: $gs-white-smoke;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  @include scale-hover-ani(1.02);
+
+  &:hover:not(:disabled) {
+    background: $blue-violet;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+}
+
+.danger {
+  color: $bloody-red-200;
+
+  &:hover:not(:disabled) {
+    background: $bloody-red-700;
+  }
+}
+
+.error {
+  margin: 0.25rem 0.75rem 0.5rem;
+  color: $bloody-red;
+  font-size: 0.875rem;
+  @include respond(tablet) {
+    background: $bloody-red-700;
+  }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 0;
+  border: 2px solid $blue-violet;
+  border-radius: 10px;
+  background: $blue-violet-desat-600;
+  color: $blue-violet-100;
+
+  // abre: scale-up no card + fade no fundo (mixin do projeto)
+  @include modal-scale-up;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  // fecha: a classe é aplicada pelo TargetMenu antes de chamar close()
+  // (fica depois do mixin de propósito: mesma especificidade, o último vence)
+  &.closing {
+    animation: modal-scale-down $duration-base $ease-standard forwards;
+
+    &::backdrop {
+      animation: modal-backdrop-fade-out $duration-fast $ease-standard forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+
+      &::backdrop {
+        animation: none;
+      }
+    }
+  }
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  textarea {
+    padding: 0.5rem 0.75rem;
+    border: 2px solid $blue-violet;
+    border-radius: 6px;
+    background: transparent;
+    color: $blue-violet-100;
+    font: inherit;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 2px solid $blue-violet;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.primary,
+.secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue-violet;
+    outline-offset: 2px;
+  }
+}
+
+.primary {
+  background: $blue-violet;
+  color: $gs-white-smoke;
+}
+
+.secondary {
+  background: none;
+  color: $blue-violet-100;
+}

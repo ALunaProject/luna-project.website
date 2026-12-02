@@ -22,6 +22,7 @@
     flex-wrap: unset;
     flex-direction: column;
     justify-content: flex-start;
+    align-items: center;
     .gameContent, .rating{
       width: 100%;
     }
@@ -38,9 +39,14 @@
   h1 {
     line-height: 100%;
     letter-spacing: 0;
+
     @include respond(tablet){
       @include poppins-regular-5xl;
-      word-break: break-all;
+      word-wrap: break-word;
+    }
+
+    @media (max-width: 300px) {
+      @include poppins-regular-4xl;
     }
   }
 }

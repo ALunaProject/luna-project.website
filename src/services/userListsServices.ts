@@ -48,7 +48,6 @@ export async function removeGameOnList(
 				},
 			},
 		)
-		alert(`Jogo deletado da lista`)
 		return data
 	} catch (error) {
 		console.error("Falha ao remover jogo da lista: ", error)
@@ -68,7 +67,6 @@ export async function createCustomList(
 				Authorization: `Bearer ${token}`,
 			},
 		})
-		alert(`Nova lista criada!`)
 		return data
 	} catch (error) {
 		console.error("Falha ao criar nova lista: ", error)

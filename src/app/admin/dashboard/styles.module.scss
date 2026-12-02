@@ -1,0 +1,289 @@
+// Os valores de fallback são provisórios: troque pelas variáveis do design system "Made By Luna".
+$bg: var(--color-bg, #14151c);
+$surface: var(--color-surface, #1c1e29);
+$border: var(--color-border, #2c2f3f);
+$text: var(--color-text, #e8e9f1);
+$muted: var(--color-text-muted, #9093a8);
+$accent: var(--color-accent, #8f9bff);
+$danger: var(--color-danger, #ff7b86);
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  color: $text;
+}
+
+.header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid $border;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: $muted;
+  font: inherit;
+  cursor: pointer;
+
+  &[aria-selected="true"] {
+    color: $text;
+    border-bottom-color: $accent;
+  }
+
+  &:hover {
+    color: $text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: -2px;
+  }
+}
+
+.badge {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: $danger;
+  color: #1a0b0d;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.search {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid $border;
+  border-radius: 6px;
+  background: $surface;
+  color: $text;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 1px;
+  }
+}
+
+.group {
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $surface;
+
+  & + & {
+    margin-top: 0.5rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: -2px;
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid $border;
+  }
+}
+
+.userName {
+  font-weight: 600;
+}
+
+.count {
+  color: $muted;
+  font-size: 0.875rem;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.75rem 1rem;
+
+    & + li {
+      border-top: 1px solid $border;
+    }
+  }
+
+  p {
+    margin: 0.25rem 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    color: $muted;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.itemBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.userList {
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $surface;
+
+  strong {
+    display: block;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid $border;
+  border-radius: 8px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: $surface;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: $muted;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-bottom: 1px solid $border;
+  }
+
+  tr + tr td {
+    border-top: 1px solid $border;
+  }
+
+  small {
+    display: block;
+    margin-top: 0.15rem;
+    color: $muted;
+    overflow-wrap: anywhere;
+  }
+}
+
+.danger {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid $danger;
+  border-radius: 6px;
+  background: none;
+  color: $danger;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: $danger;
+    color: #1a0b0d;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.secondary {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid $border;
+  border-radius: 6px;
+  background: none;
+  color: $text;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.status,
+.empty {
+  padding: 1rem;
+  color: $muted;
+}
+
+.error {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid $danger;
+  border-radius: 6px;
+  color: $danger;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

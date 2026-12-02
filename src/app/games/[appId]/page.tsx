@@ -18,6 +18,7 @@ import SeeMoreSection from "@/components/ui/SeeMoreSection/SeeMoreSection"
 import { getGameDetails, getGameTags } from "@/services/gamesServices"
 import { Suspense } from "react"
 import { RatingSectionSkeleton } from "@/components/ui/skeleton/Skeletons"
+import BackButton from "@/components/shared/BackButton/BackButton";
 
 export async function generateMetadata({
 	params,
@@ -56,6 +57,7 @@ export default async function GamePage({ params }: GamesPageProps) {
 	return (
 		<main className={s.container}>
 			<Sidebar />
+			<BackButton/>
 			{game ? (
 				<section className={s.content}>
 					<Banner

@@ -5,7 +5,7 @@ interface UserDTO {
 	bio: string | null
 	profilePicUrl: string | null
 	bannerUrl: string | null
-	role: "ADMIN" | "USER"
+	role: "admin" | "user"
 }
 
 interface LoginDTO {

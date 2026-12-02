@@ -15,6 +15,7 @@ interface UserListsButtonProps {
 	onListsChange?: () => void
 	canCreate?: boolean
 	onAddToList?: (list: ListsDTO) => void | Promise<void>
+	onRemoveFromList?: (list: ListsDTO) => void | Promise<void>
 	isGameInList?: (list: ListsDTO) => boolean
 	favorites?: FavoritesOption
 }
@@ -28,6 +29,7 @@ export default function UserListsButton({
 											onListsChange,
 											canCreate,
 											onAddToList,
+											onRemoveFromList,
 											isGameInList,
 											favorites
 										}: UserListsButtonProps) {
@@ -55,6 +57,7 @@ export default function UserListsButton({
 				onListsChange={onListsChange}
 				canCreate={canCreate}
 				onAddToList={onAddToList}
+				onRemoveFromList={onRemoveFromList}
 				isGameInList={isGameInList}
 				favorites={favorites}
 			/>
